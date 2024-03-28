@@ -8,7 +8,7 @@ use crate::util::globals::{Mood, random_emote};
 #[poise::command(slash_command, prefix_command)]
 pub async fn move_here(
     ctx: Context<'_>,
-    #[description = "Select the target voice-channel"] voice_channel: Option<GuildChannel>,
+    #[description = "Select the target voice-channel"] #[channel_types("Voice")] voice_channel: Option<GuildChannel>,
 ) -> Result<(), Error> {
 
     let destination_channel = voice_channel.unwrap();
@@ -27,16 +27,6 @@ pub async fn move_here(
             return Ok(());
         }
     };
-    
-    if destination_channel.kind != ChannelType::Voice {
-        
-        let reply = CreateReply::default()
-            .content("Please provide a valid voice channel as an argument.")
-            .ephemeral(true);
-        ctx.send(reply).await?;
-        
-        return Ok(());
-    }
     
     let channel_id = &author_voice_state.channel_id.unwrap();
     let source_voice_channel = guild.channels.get(channel_id).unwrap();

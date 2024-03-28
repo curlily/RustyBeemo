@@ -33,7 +33,7 @@ pub async fn self_update(
         if let Some(exit_code) = command.execute().unwrap() {
             if exit_code == 0 {
                 println!("[INFO] Exiting the process...");
-                process::exit(0);
+                process::exit(1);
             } else {
                 eprintln!("[ERROR] Update failed!");
             }
