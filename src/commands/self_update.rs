@@ -6,7 +6,7 @@ use crate::Context;
 use crate::Error;
 use crate::util::globals::{is_privileged_user, Mood, random_emote};
 
-/// Pull the latest changes from git and restart the bot
+/// Pull from git and restart the bot
 #[poise::command(slash_command, prefix_command)]
 pub async fn self_update(
     ctx: Context<'_>
@@ -35,7 +35,7 @@ pub async fn self_update(
                 println!("[INFO] Exiting the process...");
                 process::exit(1);
             } else {
-                eprintln!("[ERROR] Update failed!");
+                eprintln!("[ERROR] Update failed! Exit code = {}", exit_code);
             }
         } else {
             eprintln!("[ERROR] Update Interrupted!");
