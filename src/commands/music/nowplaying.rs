@@ -9,8 +9,8 @@ use crate::util::utils::to_time;
 pub async fn now_playing(
     ctx: crate::Context<'_>,
 ) -> Result<(), Error> {
-    /*
-    let guild = &ctx.guild().unwrap();
+
+    let guild = ctx.guild().unwrap().clone();
     let guild_id = guild.id;
 
     let manager = songbird::get(ctx.as_ref())
@@ -21,19 +21,21 @@ pub async fn now_playing(
     if let Some(handler_lock) = manager.get(guild_id) {
         let handler = handler_lock.lock().await;
         let queue = handler.queue();
-
+        
+        println!("{:?}", queue.current_queue());
+            
         let current = match queue.current() {
             Some(current) => current,
             None => {
                 let reply = CreateReply::default()
-                    .content(format!("It's quiet for now... {}", random_emote(Mood::Neutral)))
+                    .content(format!("The queue is empty {}", random_emote(Mood::Neutral)))
                     .ephemeral(true);
                 ctx.send(reply).await?;
 
                 return Ok(());
             }
         };
-        
+        /*
         let metadata = current.metadata();
         let track_info = current.get_info().await.unwrap();
 
@@ -67,13 +69,13 @@ pub async fn now_playing(
                 .timestamp(Timestamp::now())
             )
         }).await?;
-         
+         */
     } else {
         let reply = CreateReply::default()
-            .content(format!("You need to be in a voice channel! {}", random_emote(Mood::Negative)))
+            .content(format!("It's quiet for now... {}", random_emote(Mood::Neutral)))
             .ephemeral(true);
         ctx.send(reply).await?;
     }
-     */
+     
     Ok(())
 }

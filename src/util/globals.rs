@@ -2,8 +2,8 @@ use rand::{thread_rng, Rng};
 use serenity::all::UserId;
 
 static POSITIVE_EMOTES: [&str; 7] = [":)", ";)", ":D", ":3", ":>", ":P", "(^-^)"];
-static NEGATIVE_EMOTES: [&str; 6] = [":(", ";(", ":<", "D:", "T-T", "('^')"];
-static NEUTRAL_EMOTES: [&str; 2] = ["(>-<)", "('-')"];
+static NEGATIVE_EMOTES: [&str; 6] = [":(", ";(", ":<", "D:", "T-T", "( ' ^ ' )"];
+static NEUTRAL_EMOTES: [&str; 2] = ["(>-<)", "( ' - ' )"];
 pub enum Mood {
     Positive,
     Neutral,

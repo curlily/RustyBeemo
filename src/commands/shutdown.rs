@@ -6,7 +6,7 @@ use crate::Context;
 use crate::Error;
 use crate::util::globals::{is_privileged_user, Mood, random_emote};
 
-/// Pull the latest changes from git and restart the bot
+/// Shuts the bot down
 #[poise::command(slash_command, prefix_command)]
 pub async fn shutdown(
     ctx: Context<'_>

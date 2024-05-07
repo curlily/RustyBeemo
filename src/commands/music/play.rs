@@ -3,7 +3,6 @@ use songbird::input::YoutubeDl;
 
 use crate::Error;
 use crate::util::globals::{Mood, random_emote};
-
 #[poise::command(slash_command, prefix_command)]
 pub async fn play(
     ctx: crate::Context<'_>,
@@ -25,12 +24,13 @@ pub async fn play(
     if let Some(handler_lock) = manager.get(guild_id) {
         let mut handler = handler_lock.lock().await;
 
-        let mut src = if do_search {
+        let src = if do_search {
             YoutubeDl::new_search(http_client, url)
         } else {
             YoutubeDl::new(http_client, url)
         };
-        let _ = handler.play_input(src.clone().into());
+        
+        handler.play_input(src.clone().into());
 
         let reply = CreateReply::default()
             .content(format!("Playing... :notes: {}", random_emote(Mood::Positive)))
@@ -38,7 +38,7 @@ pub async fn play(
         ctx.send(reply).await?;
         
     } else {
-
+        
         let author_voice_state = match guild.voice_states.get(&author.id) {
             Some(vs) => vs,
             None => {
@@ -51,7 +51,7 @@ pub async fn play(
                 return Ok(());
             }
         };
-
+        
         let channel_id = &author_voice_state.channel_id.unwrap();
         
         manager.join(guild_id, *channel_id).await.expect("Panicked trying to join a voice channel :(");
@@ -59,12 +59,13 @@ pub async fn play(
         if let Some(handler_lock) = manager.get(guild_id) {
             let mut handler = handler_lock.lock().await;
 
-            let mut src = if do_search {
+            let src = if do_search {
                 YoutubeDl::new_search(http_client, url)
             } else {
                 YoutubeDl::new(http_client, url)
             };
-            let _ = handler.play_input(src.clone().into());
+            
+            handler.play_input(src.clone().into());
 
             let reply = CreateReply::default()
                 .content(format!("Playing... :notes: {}", random_emote(Mood::Positive)))
