@@ -13,6 +13,9 @@ pub enum Mood {
 
 static PRIVILEGED_USERS: [u64; 2] = [309307881205923840, 197424794063470592];
 //                                   ^Annika             ^Daniel
+/// Receives the DMs that users send to the bot (Annika)
+pub const DM_FORWARD_RECIPIENT: UserId = UserId::new(309307881205923840);
+
 pub fn is_privileged_user(user_id: UserId) -> bool {
     PRIVILEGED_USERS.contains(&u64::from(user_id))
 }
