@@ -11,7 +11,7 @@ mod commands {
     pub mod steal_profile_pic;
     pub mod ping;
     pub mod warn;pub mod self_update;
-    pub mod shutdown;
+    pub mod reboot;
 }
 
 
@@ -40,7 +40,7 @@ async fn main() {
                 commands::ping::ping(),
                 commands::warn::warn(),
                 commands::self_update::self_update(),
-                commands::shutdown::shutdown(),
+                commands::reboot::reboot(),
             ],
             ..Default::default()
         })

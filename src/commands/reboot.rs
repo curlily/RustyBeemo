@@ -4,9 +4,9 @@ use crate::Context;
 use crate::Error;
 use crate::util::globals::{is_privileged_user, Mood, random_emote};
 
-/// Shuts the bot down
+/// Restarts the bot
 #[poise::command(slash_command, prefix_command)]
-pub async fn shutdown(
+pub async fn reboot(
     ctx: Context<'_>
 ) -> Result<(), Error> {
 
@@ -19,15 +19,16 @@ pub async fn shutdown(
 
     } else {
 
-        println!("[INFO] shutdown requested by {}", ctx.author().name);
+        println!("[INFO] Reboot requested by {}", ctx.author().name);
 
         let reply = CreateReply::default()
-            .content(format!(":electric_plug: Shutting down ... {}", random_emote(Mood::Positive)))
+            .content(format!(":arrows_counterclockwise: Rebooting... {}", random_emote(Mood::Positive)))
             .ephemeral(true);
         ctx.send(reply).await?;
 
         println!("[INFO] Exiting the process...");
-        process::exit(0);
+        // Non-zero exit code, systemd starts the bot again
+        process::exit(1);
     }
 
     Ok(())
