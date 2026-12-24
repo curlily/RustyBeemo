@@ -1,11 +1,8 @@
-use poise::CreateReply;
-use serenity::model::prelude::*;
 use crate::Error;
-use crate::util::globals::{Mood, random_emote};
 
 #[poise::command(slash_command, prefix_command)]
 pub async fn queue(
-    ctx: crate::Context<'_>,
+    _ctx: crate::Context<'_>,
 ) -> Result<(), Error> {
     /*
     let guild = &ctx.guild().unwrap();
