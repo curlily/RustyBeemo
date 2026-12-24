@@ -14,7 +14,7 @@ A small Discord bot written in Rust, built with [poise](https://github.com/seren
 | `/warn <user> <reason>` | Posts a warning that mentions a user |
 | `/register` | Manages the registration of the slash commands (owners only) |
 | `/self_update` | Pulls the latest version, builds it and exits (owners only) |
-| `/shutdown` | Stops the bot (owners only) |
+| `/reboot` | Restarts the bot (owners only) |
 
 Owners are the user IDs listed in `PRIVILEGED_USERS` in `src/util/globals.rs`. All other commands have no permission check of their own. Restrict them in Discord under *Server Settings > Integrations* if needed.
 
@@ -39,7 +39,7 @@ You need a current stable [Rust toolchain](https://rustup.rs) and a C compiler.
 
 On startup, the bot registers its slash commands globally and replaces any existing global commands of the same application.
 
-`/self_update` runs `update.sh` and exits with code 1 after a successful build. It relies on a service manager such as systemd to start the bot again.
+`/self_update` runs `update.sh` and exits with code 1 after a successful build. `/reboot` exits with code 1 right away. Both rely on a service manager such as systemd to start the bot again.
 
 ## Security
 

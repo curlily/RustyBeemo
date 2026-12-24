@@ -25,4 +25,4 @@ Vulnerabilities in dependencies such as serenity or poise should be reported to 
 - Keep `.env` out of version control and readable only by the bot's user.
 - If a token leaks, reset it in the Discord Developer Portal right away.
 - Run the bot as its own unprivileged user, not as root.
-- Set your own IDs in `PRIVILEGED_USERS`. These users can update and stop the bot.
+- Set your own IDs in `PRIVILEGED_USERS`. These users can update and restart the bot.
