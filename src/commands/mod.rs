@@ -6,5 +6,5 @@ pub mod steal_profile_pic;
 pub mod ping;
 pub mod warn;
 pub mod self_update;
-pub mod shutdown;
+pub mod reboot;
 pub mod server_management;
