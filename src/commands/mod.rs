@@ -7,5 +7,4 @@ pub mod ping;
 pub mod warn;
 pub mod self_update;
 pub mod shutdown;
-//pub mod music;
 pub mod server_management;
