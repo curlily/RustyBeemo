@@ -1,6 +1,5 @@
 mod util {
     pub mod globals;
-    pub mod utils;
 }
 
 
@@ -13,11 +12,9 @@ mod commands {
     pub mod ping;
     pub mod warn;pub mod self_update;
     pub mod shutdown;
-    pub mod music;
 }
 
 
-use songbird::SerenityInit;
 use poise::{serenity_prelude as serenity};
 use dotenv::dotenv;
 
@@ -44,16 +41,6 @@ async fn main() {
                 commands::warn::warn(),
                 commands::self_update::self_update(),
                 commands::shutdown::shutdown(),
-                commands::music::clear::clear(),
-                commands::music::leave::leave(),
-                commands::music::nowplaying::now_playing(),
-                commands::music::pause::pause(),
-                commands::music::play::play(),
-                commands::music::queue::queue(),
-                commands::music::resume::resume(),
-                commands::music::shuffle::shuffle(),
-                commands::music::skip::skip(),
-                commands::music::stop::stop(),
             ],
             ..Default::default()
         })
@@ -67,7 +54,6 @@ async fn main() {
 
     let client = serenity::ClientBuilder::new(token, intents)
         .framework(framework)
-        .register_songbird()
         .await;
     client.unwrap().start().await.unwrap();
 }
