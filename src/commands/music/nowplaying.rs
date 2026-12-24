@@ -1,9 +1,7 @@
 use futures_util::TryFutureExt;
 use poise::CreateReply;
 use crate::Error;
-use serenity::model::prelude::*;
 use crate::util::globals::{Mood, random_emote};
-use crate::util::utils::to_time;
 
 #[poise::command(slash_command, prefix_command)]
 pub async fn now_playing(
@@ -24,7 +22,7 @@ pub async fn now_playing(
         
         println!("{:?}", queue.current_queue());
             
-        let current = match queue.current() {
+        let _current = match queue.current() {
             Some(current) => current,
             None => {
                 let reply = CreateReply::default()

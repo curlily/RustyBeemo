@@ -1,6 +1,4 @@
 use std::process;
-use std::process::Command;
-use execute::Execute;
 use poise::CreateReply;
 use crate::Context;
 use crate::Error;

@@ -1,7 +1,7 @@
 use crate::{Context};
 use crate::Error;
 use poise::{CreateReply, serenity_prelude as serenity};
-use serenity::all::{ChannelId, ChannelType, GuildChannel};
+use serenity::all::GuildChannel;
 use crate::util::globals::{Mood, random_emote};
 
 /// Moves all user's from your current voice channel to another
